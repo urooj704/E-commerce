@@ -1,0 +1,13 @@
+node_modules/
+maison.db
+*.db-journal
+.gemini/
+.system_generated/
+*.log
+
+# Ignore Hugging Face Space clones
+ecommerce/
+hf-ecommerce/
+e-commerce-hf/
+hf_space/
+{css,js,pages,sql}/

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account — Maison Fine Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .account-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 768px) {
+      .account-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader"><div class="gl-spinner"></div></div>
+<div class="toast" id="toast"></div>
+
+<nav class="nav scrolled" id="nav">
+  <div class="logo"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservations.html">Reserve</a>
+    <a href="account.html" style="color:var(--acc)">Account</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cta" id="loginBtn" style="display:none">Sign In</button>
+    <button class="nav-cta" id="logoutBtn" style="display:none; background:transparent; border:1px solid var(--bdr); color:var(--cream);">Sign Out</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="mob-link">Home</a>
+  <a href="menu.html" class="mob-link">Menu</a>
+  <a href="reservations.html" class="mob-link">Reserve a Table</a>
+  <a href="account.html" class="mob-link">Account</a>
+</div>
+
+<div class="page-hero" style="height:35vh; min-height:250px;">
+  <div class="s-ov"><div class="s-ol"></div><span class="s-ot" id="userGreeting">Welcome</span></div>
+  <h1><em>My Account</em></h1>
+</div>
+
+<div class="menu-page account-grid" style="max-width:1000px; margin: 0 auto; padding: 60px 24px;">
+  
+  <!-- Orders Column -->
+  <div>
+    <h2 style="font-family:var(--ff-d); font-size:32px; color:var(--cream); margin-bottom: 24px;">Order History</h2>
+    <div id="ordersList" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="empty-state"><span>🛒</span><p>Loading orders...</p></div>
+    </div>
+  </div>
+
+  <!-- Reservations Column -->
+  <div>
+    <h2 style="font-family:var(--ff-d); font-size:32px; color:var(--cream); margin-bottom: 24px;">Reservations</h2>
+    <div id="reservationsList" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="empty-state"><span>🍽</span><p>Loading reservations...</p></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="logo" style="font-size:20px"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div><p class="fb-txt">Fine dining, delivered with care.</p></div>
+    <div class="fc"><h5>Menu</h5><ul><li><a href="menu.html">Full Menu</a></li><li><a href="reservations.html">Reserve Table</a></li><li><a href="account.html">My Orders</a></li></ul></div>
+    <div class="fc"><h5>Contact</h5><ul><li><a href="#">+1 555 123 4567</a></li><li><a href="#">hello@maison.com</a></li></ul></div>
+    <div class="fc"><h5>Social</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </div>
+  <div class="f-bot"><span class="f-copy">© 2024 Maison Fine Dining.</span><span class="f-copy">Privacy · Terms</span></div>
+</footer>
+
+<div class="modal-ov" id="authOverlay" style="display:none">
+  <div class="modal">
+    <button class="modal-close" id="authClose">✕</button>
+    <h2 id="authTitle">Welcome Back</h2><p class="modal-sub" id="authSub">Sign in to your account</p>
+    <div class="form-group" id="nameGroup" style="display:none"><label>Full Name</label><input type="text" id="authName" placeholder="Your name"/></div>
+    <div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="authPass" placeholder="••••••••"/></div>
+    <button class="btn-acc" id="authSubmit" style="width:100%;cursor:pointer">Sign In</button>
+    <p class="modal-switch"><span id="switchText">Don't have an account? </span><a href="#" id="switchMode">Sign up</a></p>
+    <p class="form-error" id="authError"></p>
+  </div>
+</div>
+
+<script src="../js/images.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  async function loadAccountData() {
+    const user = await window.MaisonDB.Auth.getUser();
+    if (!user) {
+      document.getElementById('userGreeting').textContent = 'Guest';
+      document.getElementById('ordersList').innerHTML = '<div class="empty-state"><p>Please sign in to view your orders.</p></div>';
+      document.getElementById('reservationsList').innerHTML = '<div class="empty-state"><p>Please sign in to view your reservations.</p></div>';
+      return;
+    }
+
+    document.getElementById('userGreeting').textContent = 'Welcome, ' + user.name;
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'block';
+
+    // Load Orders
+    const ordersRes = await window.MaisonDB.Orders.getMyOrders();
+    const oList = document.getElementById('ordersList');
+    if (!ordersRes.data || !ordersRes.data.length) {
+      oList.innerHTML = '<div class="empty-state"><p>No orders found.</p></div>';
+    } else {
+      oList.innerHTML = ordersRes.data.map(o => `
+        <div style="background:var(--bg3); padding:20px; border-radius:8px; border:1px solid var(--bdr);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+            <span style="color:var(--cream); font-weight:600;">Order #${o.id}</span>
+            <span style="color:var(--acc); text-transform:capitalize;">${o.status}</span>
+          </div>
+          <div style="color:var(--dim); font-size:14px; margin-bottom:8px;">${new Date(o.created_at).toLocaleDateString()}</div>
+          <div style="color:var(--dim); font-size:14px; line-height:1.6;">
+            ${o.items.map(i => `${i.qty}x ${i.name}`).join('<br>')}
+          </div>
+          <div style="margin-top:12px; color:var(--cream); font-weight:600;">Total: $${o.total.toFixed(2)}</div>
+        </div>
+      `).join('');
+    }
+
+    // Load Reservations (We need to fetch manually from API since there's no getMyReservations in api.js)
+    const apiURL = 'http://localhost:3000/api';
+    const token = JSON.parse(localStorage.getItem('maison_auth'))?.session?.access_token;
+    const resRes = await fetch(apiURL + '/reservations', { headers: { 'Authorization': 'Bearer ' + token } }).then(r=>r.json());
+    const rList = document.getElementById('reservationsList');
+    if (!resRes.data || !resRes.data.length) {
+      rList.innerHTML = '<div class="empty-state"><p>No reservations found.</p></div>';
+    } else {
+      rList.innerHTML = resRes.data.map(r => `
+        <div style="background:var(--bg3); padding:20px; border-radius:8px; border:1px solid var(--bdr);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+            <span style="color:var(--cream); font-weight:600;">${new Date(r.date).toLocaleDateString()} at ${r.time}</span>
+            <span style="color:var(--acc); text-transform:capitalize;">${r.status}</span>
+          </div>
+          <div style="color:var(--dim); font-size:14px; margin-bottom:4px;">${r.guests} Guests</div>
+          <div style="color:var(--dim); font-size:14px;">Notes: ${r.notes || 'None'}</div>
+        </div>
+      `).join('');
+    }
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await window.MaisonDB.Auth.signOut();
+    window.location.reload();
+  });
+
+  window.MaisonDB.Auth.onAuthChange(() => {
+    loadAccountData();
+  });
+
+  loadAccountData();
+</script>
+</body>
+</html>

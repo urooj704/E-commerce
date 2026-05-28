@@ -1,0 +1,7 @@
+node_modules
+maison.db
+.git
+.gitignore
+.gemini
+.system_generated
+*.log

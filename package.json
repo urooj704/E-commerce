@@ -1,0 +1,20 @@
+{
+  "name": "maison",
+  "version": "1.0.0",
+  "description": "``` maison/ ├── index.html          ← Main website ├── hero-video.mp4      ← Video (download separately) ├── css/ │   └── style.css       ← All styles ├── js/ │   ├── images.js       ← Food photos (base64) │   ├── data.js         ← Food menu data │   ├── supabase.js     ← Backend (Auth, Cart, Orders) │   ├── animations.js   ← Scroll animations │   └── main.js         ← App logic (cursor, nav, cart UI) ├── sql/ │   └── schema.sql      ← Supabase database setup └── README.md ```",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^5.1.7"
+  }
+}

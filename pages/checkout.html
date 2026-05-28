@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Maison Fine Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 768px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader"><div class="gl-spinner"></div></div>
+<div class="toast" id="toast"></div>
+
+<nav class="nav scrolled" id="nav">
+  <div class="logo"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservations.html">Reserve</a>
+    <a href="account.html">Account</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cta" id="loginBtn">Sign In</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="mob-link">Home</a>
+  <a href="menu.html" class="mob-link">Menu</a>
+  <a href="reservations.html" class="mob-link">Reserve a Table</a>
+  <a href="account.html" class="mob-link">Account</a>
+</div>
+
+<div class="page-hero" style="height:35vh; min-height:250px;">
+  <div class="s-ov"><div class="s-ol"></div><span class="s-ot">Secure Checkout</span></div>
+  <h1><em>Checkout</em></h1>
+</div>
+
+<div class="menu-page checkout-grid" style="max-width:800px; margin: 0 auto; padding: 60px 24px;">
+  <div>
+    <h2 style="font-family:var(--ff-d); font-size:32px; color:var(--cream); margin-bottom: 24px;">Delivery Details</h2>
+    <form id="checkoutForm" onsubmit="event.preventDefault(); submitOrder()">
+      <div class="form-group"><label>Full Name</label><input type="text" required /></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" required /></div>
+      <div class="form-group"><label>Delivery Address</label><input type="text" id="orderAddress" required /></div>
+      <div class="form-group"><label>Payment Method</label>
+        <select style="width:100%; padding:14px; background:var(--bg3); border:1px solid var(--bdr); color:var(--cream); border-radius:4px; outline:none; font-family:var(--ff-b);">
+          <option>Cash on Delivery</option>
+          <option>Credit Card (Pay on Arrival)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-acc" style="width:100%; margin-top:20px; cursor:pointer" id="placeOrderBtn">Place Order</button>
+    </form>
+    <div id="orderSuccess" style="display:none; text-align:center; padding: 40px 0;">
+      <span style="font-size:40px; color:var(--acc);">✓</span>
+      <h3 style="font-family:var(--ff-d); font-size:32px; color:var(--cream); margin-top:16px;">Order Confirmed</h3>
+      <p style="color:var(--dim); margin-top:8px;">Your food is being prepared and will be delivered shortly.</p>
+    </div>
+  </div>
+  <div>
+    <div style="background:var(--bg3); padding: 32px; border-radius:12px; border:1px solid var(--bdr);">
+      <h3 style="color:var(--cream); font-family:var(--ff-d); font-size:24px; margin-bottom: 20px;">Order Summary</h3>
+      <div id="checkoutItems" style="margin-bottom: 24px;"></div>
+      <div style="display:flex; justify-content:space-between; color:var(--cream); font-size:18px; font-weight:600; border-top:1px solid var(--bdr); padding-top:16px;">
+        <span>Total</span>
+        <span id="checkoutTotal">$0.00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="logo" style="font-size:20px"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div><p class="fb-txt">Fine dining, delivered with care.</p></div>
+    <div class="fc"><h5>Menu</h5><ul><li><a href="menu.html">Full Menu</a></li><li><a href="reservations.html">Reserve Table</a></li><li><a href="account.html">My Orders</a></li></ul></div>
+    <div class="fc"><h5>Contact</h5><ul><li><a href="#">+1 555 123 4567</a></li><li><a href="#">hello@maison.com</a></li></ul></div>
+    <div class="fc"><h5>Social</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </div>
+  <div class="f-bot"><span class="f-copy">© 2024 Maison Fine Dining.</span><span class="f-copy">Privacy · Terms</span></div>
+</footer>
+
+<div class="modal-ov" id="authOverlay" style="display:none">
+  <div class="modal">
+    <button class="modal-close" id="authClose">✕</button>
+    <h2 id="authTitle">Welcome Back</h2><p class="modal-sub" id="authSub">Sign in to your account</p>
+    <div class="form-group" id="nameGroup" style="display:none"><label>Full Name</label><input type="text" id="authName" placeholder="Your name"/></div>
+    <div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="authPass" placeholder="••••••••"/></div>
+    <button class="btn-acc" id="authSubmit" style="width:100%;cursor:pointer">Sign In</button>
+    <p class="modal-switch"><span id="switchText">Don't have an account? </span><a href="#" id="switchMode">Sign up</a></p>
+    <p class="form-error" id="authError"></p>
+  </div>
+</div>
+
+<script src="../js/images.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  function renderSummary() {
+    const cart = window.MaisonDB.Cart.get();
+    const itemsEl = document.getElementById('checkoutItems');
+    if (!cart.length) {
+      itemsEl.innerHTML = '<p style="color:var(--dim)">Your cart is empty.</p>';
+      document.getElementById('placeOrderBtn').disabled = true;
+      document.getElementById('placeOrderBtn').style.opacity = '0.5';
+      return;
+    }
+    itemsEl.innerHTML = cart.map(item => `
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px; color:var(--dim);">
+        <span>${item.qty}x ${item.name}</span>
+        <span>$${(item.price * item.qty).toFixed(2)}</span>
+      </div>
+    `).join('');
+    document.getElementById('checkoutTotal').textContent = '$' + window.MaisonDB.Cart.total().toFixed(2);
+  }
+
+  async function submitOrder() {
+    const user = await window.MaisonDB.Auth.getUser();
+    if (!user) {
+      window.showToast("Please sign in to place an order.");
+      document.getElementById('loginBtn').click();
+      return;
+    }
+    const cart = window.MaisonDB.Cart.get();
+    if (!cart.length) return;
+    
+    const address = document.getElementById('orderAddress').value;
+    const total = window.MaisonDB.Cart.total();
+    
+    const res = await window.MaisonDB.Orders.create(cart, total, address);
+    if(res.error) {
+      window.showToast(res.error.message);
+    } else {
+      window.MaisonDB.Cart.clear();
+      document.getElementById('checkoutForm').style.display = 'none';
+      document.getElementById('orderSuccess').style.display = 'block';
+    }
+  }
+
+  renderSummary();
+</script>
+</body>
+</html>

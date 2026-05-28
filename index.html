@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Maison | Fine Dining Experience</title>
+<meta name="description" content="Experience culinary excellence at Maison. An unforgettable fine dining journey featuring masterfully crafted dishes, exquisite flavors, and world-class service.">
+<meta property="og:title" content="Maison | Fine Dining Experience">
+<meta property="og:description" content="Experience culinary excellence at Maison. An unforgettable fine dining journey.">
+<meta property="og:image" content="assets/images/index_img_1.jpeg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="global-loader" id="globalLoader">
+  <div class="loader-spinner"></div>
+</div>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="logo">Mai<b>son</b></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="pages/menu.html">Menu</a>
+    <a href="#burger-sec">Craft</a>
+    <a href="#food-sec">Showcase</a>
+    <a href="pages/reservations.html">Reserve</a>
+    <a href="pages/account.html">Account</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" id="cartBtn" title="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="nav-cta" id="loginBtn">Sign In</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">About</a>
+  <a href="pages/menu.html" class="mob-link">Menu</a>
+  <a href="#burger-sec" class="mob-link">Our Craft</a>
+  <a href="#food-sec" class="mob-link">Showcase</a>
+  <a href="pages/reservations.html" class="mob-link">Reserve a Table</a>
+  <a href="pages/account.html" class="mob-link">Account</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video-wrap">
+    <video class="hero-video" id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/images/index_img_2.jpeg">
+      <source src="hero-video.mp4" type="video/mp4"/>
+    </video>
+    <div class="hero-ov1"></div>
+    <div class="hero-ov2"></div>
+  </div>
+  <div class="hero-cnt">
+    <div class="h-ov" id="ho"><div class="h-ol"></div><span class="h-ot">Fine Dining · Delivered</span></div>
+    <h1 class="hero-h1" id="hh">The Finest<br>Dishes, <em>Delivered</em><br>To Your Door.</h1>
+    <p class="hero-p" id="hp">Michelin-trained chefs. Locally sourced seasonal ingredients. Restaurant quality — without leaving home.</p>
+    <div class="hero-b" id="hb">
+      <a href="pages/menu.html"><button class="btn-acc">Order Tonight</button></a>
+      <a href="pages/reservations.html"><button class="btn-ghost"><div class="dash"></div><span>Explore Menu</span></button></a>
+    </div>
+  </div>
+  <button class="vid-mute" id="muteBtn">🔇</button>
+  <div class="hero-scroll"><div class="s-bar"></div><span>Scroll</span></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="t-track"><div class="t-item">The Best Dishes</div><div class="t-item">Fresh Ingredients</div><div class="t-item">Award Winning</div><div class="t-item">30 Min Delivery</div><div class="t-item">Chef Curated</div><div class="t-item">Locally Sourced</div><div class="t-item">The Best Dishes</div><div class="t-item">Fresh Ingredients</div><div class="t-item">Award Winning</div><div class="t-item">30 Min Delivery</div><div class="t-item">Chef Curated</div><div class="t-item">Locally Sourced</div><div class="t-item">The Best Dishes</div><div class="t-item">Fresh Ingredients</div><div class="t-item">Award Winning</div><div class="t-item">30 Min Delivery</div><div class="t-item">Chef Curated</div><div class="t-item">Locally Sourced</div><div class="t-item">The Best Dishes</div><div class="t-item">Fresh Ingredients</div><div class="t-item">Award Winning</div><div class="t-item">30 Min Delivery</div><div class="t-item">Chef Curated</div><div class="t-item">Locally Sourced</div></div></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-imgs rv fl">
+    <img class="ai-main" src="assets/images/index_img_1.jpeg" alt="pasta"/>
+    <img class="ai-accent" src="assets/images/index_img_2.jpeg" alt="sushi"/>
+    <div class="a-yr"><div class="a-yr-n">12</div><div class="a-yr-l">Years</div></div>
+  </div>
+  <div>
+    <div class="s-ov rv d1"><div class="s-ol"></div><span class="s-ot">Our Story</span></div>
+    <h2 class="s-h2 rv d2">Cooked with<br>passion, <em>served</em><br>with love.</h2>
+    <div class="gdiv rv d2"></div>
+    <p class="s-p rv d3">We believe the finest dining experience should not be confined to restaurant walls. Our Michelin-trained chefs source the best seasonal ingredients each morning, crafting dishes that arrive at your door as if straight from the kitchen.</p>
+    <div class="rv d4"><div class="sig">Jean-Pierre Moreau</div><div class="sig-r">Head Chef & Founder</div></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-top">
+    <div>
+      <div class="s-ov rv"><div class="s-ol"></div><span class="s-ot">Featured Menu</span></div>
+      <h2 class="s-h2 rv d1" style="margin-bottom:0">Tonight's <em>finest</em><br>selection.</h2>
+    </div>
+    <a href="pages/menu.html"><button class="btn-ghost rv"><div class="dash"></div><span>View Full Menu</span></button></a>
+  </div>
+  <div class="menu-grid">
+    <div class="mc rv sc" onclick="location.href='pages/menu.html?cat=pizza'" style="cursor:pointer">
+      <img class="mc-img" src="assets/images/index_img_3.jpeg" alt="Pizza"/>
+      <div class="mc-ov"></div><div class="mc-dp"></div>
+      <div class="mc-badge badge-pop">popular</div><div class="mc-num">01</div>
+      <div class="mc-body">
+        <div class="mc-cat">Wood-Fired</div>
+        <div class="mc-name">Margherita Perfetta</div>
+        <div class="mc-desc">San Marzano · fior di latte · basil · EVOO</div>
+        <div class="mc-price">$14.99</div>
+      </div>
+    </div>
+    <div class="mc rv sc d2" onclick="location.href='pages/menu.html?cat=chicken'" style="cursor:pointer">
+      <img class="mc-img" src="assets/images/index_img_4.jpeg" alt="Chicken"/>
+      <div class="mc-ov"></div><div class="mc-dp"></div>
+      <div class="mc-badge badge-pop">popular</div><div class="mc-num">02</div>
+      <div class="mc-body">
+        <div class="mc-cat">Signature</div>
+        <div class="mc-name">Crispy Fried Chicken</div>
+        <div class="mc-desc">Southern spiced · buttermilk · house sauce</div>
+        <div class="mc-price">$16.99</div>
+      </div>
+    </div>
+    <div class="mc rv sc d4" onclick="location.href='pages/menu.html?cat=dessert'" style="cursor:pointer">
+      <img class="mc-img" src="assets/images/index_img_5.jpeg" alt="Cake"/>
+      <div class="mc-ov"></div><div class="mc-dp"></div>
+      <div class="mc-badge badge-new">new</div><div class="mc-num">03</div>
+      <div class="mc-body">
+        <div class="mc-cat">Dessert</div>
+        <div class="mc-name">Chocolate Layer Cake</div>
+        <div class="mc-desc">72% Valrhona · vanilla gelato · edible gold</div>
+        <div class="mc-price">$9.99</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIM 1: BURGER REAL PHOTO + ZOOM -->
+<div class="burger-section" id="burger-sec">
+  <div class="burger-sticky">
+    <div class="burger-text-side">
+      <div class="s-ov rv in"><div class="s-ol"></div><span class="s-ot">Our Craft</span></div>
+      <h2 class="s-h2 rv in d1" style="font-size:clamp(28px,3.5vw,48px)">Crafted with<br><em>precision.</em></h2>
+      <div class="gdiv rv in d2"></div>
+      <p class="s-p rv in d3" style="max-width:340px">Every ingredient carefully selected. Every layer purposefully placed. Scroll to explore our Wagyu Smash Burger — built from the finest components.</p>
+      <div class="burger-zoom-hint rv in d3">
+        <span class="bz-arrow">↓</span>
+        <span id="burgerZoneLabel">Scroll to explore</span>
+      </div>
+    </div>
+    <div class="burger-img-wrap">
+      <img id="burgerImg" src="assets/images/index_img_6.jpeg" alt="Wagyu Smash Burger"/>
+      <div class="burger-img-left-ov"></div>
+      <div class="burger-highlight" id="burgerHL"></div>
+    </div>
+    <div class="burger-prog-wrap">
+      <div class="burger-prog-lbl">Explore</div>
+      <div class="burger-prog-track"><div class="burger-prog-fill" id="bProg"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ANIM 2: FOOD SLIDE -->
+<div class="food-section" id="food-sec">
+  <div class="food-sticky">
+    <div class="food-left">
+      <div class="food-counter" id="fNum">01</div>
+      <div class="food-s-ov"><div class="food-s-ol"></div><span class="food-s-ot">Our Menu</span></div>
+      <h2 class="food-h2">Every dish<br>a <em>masterpiece.</em></h2>
+      <p class="food-desc" id="fDesc">San Marzano tomatoes · fior di latte mozzarella · fresh basil · EVOO</p>
+      <div class="food-dots" id="fDots"></div>
+      <a href="pages/menu.html" id="orderDishLink"><button class="btn-acc">Order This Dish</button></a>
+    </div>
+    <div class="food-right" id="fRight"></div>
+  </div>
+</div>
+
+<!-- ANIM 3: ORBIT -->
+<div class="dish-section" id="dish-sec">
+  <div class="dish-sticky">
+    <div class="dish-scene" id="dScene">
+      <div class="d-ring"></div>
+      <div class="d-ring d-ring2"></div>
+      <div class="d-ring d-ring3"></div>
+      <div class="d-center">
+        <img id="dCenterImg" src="assets/images/index_img_7.jpeg" alt="featured dish"/>
+      </div>
+      <div class="orb" id="o0"><img src="assets/images/index_img_8.jpeg"   alt="pizza"/>  <div class="orb-lbl">Pizza</div></div>
+      <div class="orb" id="o1"><img src="assets/images/index_img_9.jpeg"   alt="sushi"/>  <div class="orb-lbl">Sushi</div></div>
+      <div class="orb" id="o2"><img src="assets/images/index_img_10.jpeg"   alt="pasta"/>  <div class="orb-lbl">Pasta</div></div>
+      <div class="orb" id="o3"><img src="assets/images/index_img_11.jpeg" alt="chicken"/><div class="orb-lbl">Chicken</div></div>
+      <div class="orb" id="o4"><img src="assets/images/index_img_12.jpeg"    alt="cake"/>   <div class="orb-lbl">Dessert</div></div>
+    </div>
+    <div class="dish-txt-l">
+      <div class="s-ov rv in"><div class="s-ol"></div><span class="s-ot">Full Collection</span></div>
+      <h2 class="s-h2 rv in d1" style="font-size:clamp(26px,3.2vw,44px)">Explore our<br><em>full universe</em><br>of flavour.</h2>
+    </div>
+    <div class="dish-txt-r">
+      <div class="dish-active-lbl">Now showing</div>
+      <div class="dish-active-name" id="dName">Wagyu Burger</div>
+      <div class="dish-active-price" id="dPrice">$24.99</div>
+    </div>
+  </div>
+</div>
+
+<!-- ANIM 4: PARTICLES -->
+<div class="part-section" id="part-sec">
+  <div class="part-sticky">
+    <canvas id="pCanvas"></canvas>
+    <div class="part-content">
+      <div class="gdiv c rv in"></div>
+      <h2 class="rv in d1">Fresh <em>ingredients,</em><br>every single day.</h2>
+      <p class="rv in d2">We source from local farms and artisan producers. Every ingredient chosen for flavour, freshness, and sustainability.</p>
+      <div class="ing-tags rv in d3">
+        <div class="itag on">San Marzano Tomato</div>
+        <div class="itag">Fior di Latte</div>
+        <div class="itag">Fresh Basil</div>
+        <div class="itag">A5 Wagyu</div>
+        <div class="itag">Black Truffle</div>
+        <div class="itag">Wild Salmon</div>
+        <div class="itag">Valrhona Chocolate</div>
+        <div class="itag">Buttermilk</div>
+      </div>
+      <a href="pages/menu.html"><button class="btn-acc rv in d4" style="margin:0 auto;display:block">View Full Menu</button></a>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 1 -->
+<div class="feat" id="story">
+  <div class="feat-img rv fl">
+    <img src="assets/images/index_img_13.jpeg" alt="sushi"/>
+  </div>
+  <div class="feat-txt">
+    <div class="feat-n rv">01</div>
+    <div class="s-ov rv d1"><div class="s-ol"></div><span class="s-ot">Omakase Style</span></div>
+    <h2 class="s-h2 rv d2">Sushi crafted<br>with <em>reverence.</em></h2>
+    <div class="gdiv rv d2"></div>
+    <p class="s-p rv d3">Wild-caught daily. Each piece hand-pressed by our sushi master with over two decades of Edo-mae technique. The freshest fish, the finest rice — nothing more.</p>
+    <a href="pages/menu.html?cat=sushi"><button class="btn-acc rv d4" style="width:fit-content">Explore Sushi</button></a>
+  </div>
+</div>
+
+<!-- FEATURE 2 -->
+<div class="feat">
+  <div class="feat-txt" style="background:var(--bg2)">
+    <div class="feat-n rv">02</div>
+    <div class="s-ov rv d1"><div class="s-ol"></div><span class="s-ot">Handmade Daily</span></div>
+    <h2 class="s-h2 rv d2">Pasta, <em>al dente</em><br>every time.</h2>
+    <div class="gdiv rv d2"></div>
+    <p class="s-p rv d3">Handmade fettuccine pressed fresh each morning. Slow-simmered San Marzano sauces. Aged Parmigiano-Reggiano grated tableside. Every detail matters.</p>
+    <a href="pages/menu.html?cat=pasta"><button class="btn-acc rv d4" style="width:fit-content">Order Pasta</button></a>
+  </div>
+  <div class="feat-img rv fr">
+    <img src="assets/images/index_img_14.jpeg" alt="pasta"/>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<section class="quote-sec">
+  <div class="gdiv c rv"></div>
+  <blockquote class="q-txt rv d1">"Food is not just eating energy. It's an experience, a journey into the soul of a culture."</blockquote>
+  <div class="q-who rv d2">— Guy Savoy, Three-Star Michelin Chef</div>
+  <div class="gdiv c rv d3"></div>
+</section>
+
+<!-- GALLERY -->
+<div class="gstrip" id="gallery">
+  <div class="gi" onclick="location.href='pages/menu.html?cat=pizza'" style="cursor:pointer"><img src="assets/images/index_img_15.jpeg"   alt="pizza"/>  <div class="gi-ov"></div><div class="gi-lbl"><h4>Wood-Fired Pizza</h4><span>From $14.99</span></div></div>
+  <div class="gi" onclick="location.href='pages/menu.html?cat=burger'" style="cursor:pointer"><img src="assets/images/index_img_16.jpeg"  alt="burger"/> <div class="gi-ov"></div><div class="gi-lbl"><h4>Wagyu Burger</h4>  <span>From $24.99</span></div></div>
+  <div class="gi" onclick="location.href='pages/menu.html?cat=pasta'" style="cursor:pointer"><img src="assets/images/index_img_17.jpeg"   alt="pasta"/>  <div class="gi-ov"></div><div class="gi-lbl"><h4>Artisan Pasta</h4>  <span>From $18.99</span></div></div>
+  <div class="gi" onclick="location.href='pages/menu.html?cat=chicken'" style="cursor:pointer"><img src="assets/images/index_img_18.jpeg" alt="chicken"><div class="gi-ov"></div><div class="gi-lbl"><h4>Fried Chicken</h4>  <span>From $16.99</span></div></div>
+  <div class="gi" onclick="location.href='pages/menu.html?cat=sushi'" style="cursor:pointer"><img src="assets/images/index_img_19.jpeg"   alt="sushi"/>  <div class="gi-ov"></div><div class="gi-lbl"><h4>Omakase Sushi</h4>  <span>From $38.99</span></div></div>
+  <div class="gi" onclick="location.href='pages/menu.html?cat=dessert'" style="cursor:pointer"><img src="assets/images/index_img_20.jpeg"    alt="cake"/>   <div class="gi-ov"></div><div class="gi-lbl"><h4>Chocolate Cake</h4> <span>From $9.99</span> </div></div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="rv">
+    <h3>First order <em>free delivery.</em></h3>
+    <p>Use code <strong>MAISON2024</strong> — new customers only · Valid tonight</p>
+  </div>
+  <a href="pages/menu.html"><button class="btn-acc rv d2">Claim Offer</button></a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="logo" style="font-size:22px">Mai<b>son</b></div>
+      <p class="fb-txt">Where culinary artistry meets the comfort of home. Fine dining, delivered with care.</p>
+    </div>
+    <div class="fc"><h5>Menu</h5><ul><li><a href="pages/menu.html?cat=pizza">Pizza</a></li><li><a href="pages/menu.html?cat=burger">Burgers</a></li><li><a href="pages/menu.html?cat=sushi">Sushi</a></li><li><a href="pages/menu.html?cat=pasta">Pasta</a></li><li><a href="pages/menu.html?cat=dessert">Desserts</a></li></ul></div>
+    <div class="fc"><h5>Visit Us</h5><ul><li><a href="pages/reservations.html">Reserve a Table</a></li><li><a href="pages/menu.html">Full Menu</a></li><li><a href="pages/account.html">My Account</a></li></ul></div>
+    <div class="fc"><h5>Contact</h5><ul><li><a href="tel:+15551234567">+1 555 123 4567</a></li><li><a href="mailto:hello@maison.com">hello@maison.com</a></li><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </div>
+  <div class="f-bot">
+    <span class="f-copy">© 2024 Maison Fine Dining. All rights reserved.</span>
+    <span class="f-copy">Privacy · Terms</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-ov" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="modal-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><span>🛒</span><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+    <button class="btn-acc" id="checkoutBtn" style="width:100%;cursor:none">Checkout</button>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-ov" id="authOverlay" style="display:none">
+  <div class="modal">
+    <button class="modal-close" id="authClose">✕</button>
+    <h2 id="authTitle">Welcome Back</h2>
+    <p class="modal-sub" id="authSub">Sign in to your account</p>
+    <div class="form-group" id="nameGroup" style="display:none">
+      <label>Full Name</label>
+      <input type="text" id="authName" placeholder="Jean-Pierre Moreau"/>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="authEmail" placeholder="you@example.com"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="authPass" placeholder="••••••••"/>
+    </div>
+    <button class="btn-acc" id="authSubmit" style="width:100%;cursor:none">Sign In</button>
+    <p class="modal-switch"><span id="switchText">Don't have an account? </span><a href="#" id="switchMode">Sign up</a></p>
+    <p class="form-error" id="authError"></p>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/images.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script>
+// Hamburger menu toggle
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

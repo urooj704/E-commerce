@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Track Order — Maison</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+.track-hero{padding:140px 56px 56px;background:var(--bg2);border-bottom:1px solid var(--bdr2)}
+.track-hero h1{font-family:var(--ff-d);font-size:clamp(36px,5vw,64px);font-weight:300;color:var(--cream);letter-spacing:-1px}
+.track-hero h1 em{font-style:italic;color:var(--acc)}
+.track-body{padding:56px;background:var(--bg);max-width:820px;margin:0 auto}
+.track-search{display:flex;gap:12px;margin-bottom:48px}
+.track-search input{flex:1;padding:14px 18px;background:var(--bg2);border:1px solid var(--bdr2);color:var(--cream);font-family:var(--ff-b);font-size:14px;outline:none;transition:border-color .25s}
+.track-search input:focus{border-color:var(--acc)}
+.track-search button{padding:14px 28px;white-space:nowrap}
+.track-card{background:var(--bg2);border:1px solid var(--bdr2);padding:36px;display:none}
+.track-card.show{display:block}
+.track-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.track-id{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.track-date{font-size:15px;color:var(--cream)}
+.track-total-lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.track-total-val{font-family:var(--ff-d);font-size:28px;color:var(--acc)}
+.track-steps{position:relative;margin-bottom:40px}
+.steps-line{position:absolute;left:18px;top:18px;bottom:18px;width:2px;background:var(--bdr2);z-index:0}
+.steps-line-fill{position:absolute;left:18px;top:18px;width:2px;background:var(--acc);z-index:1;transition:height 1.2s cubic-bezier(.4,0,.2,1)}
+.step{display:flex;gap:20px;align-items:flex-start;padding:0 0 32px;position:relative;z-index:2}
+.step:last-child{padding-bottom:0}
+.step-dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--bdr2);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all .4s;position:relative;z-index:2}
+.step.done .step-dot{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.step.active .step-dot{background:var(--bg3);border-color:var(--acc);box-shadow:0 0 0 4px rgba(196,133,90,.15);animation:stepPulse 2s ease-in-out infinite}
+@keyframes stepPulse{0%,100%{box-shadow:0 0 0 4px rgba(196,133,90,.15)}50%{box-shadow:0 0 0 8px rgba(196,133,90,.08)}}
+.step-info{}
+.step-title{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:3px;transition:color .3s}
+.step.active .step-title{color:var(--acc)}
+.step-desc{font-size:12px;color:var(--mut);line-height:1.5}
+.step-time{font-size:11px;color:var(--acc);margin-top:4px}
+.track-items{margin-bottom:28px}
+.track-items h3{font-family:var(--ff-d);font-size:18px;font-weight:300;color:var(--cream);margin-bottom:16px}
+.track-item-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bdr2);font-size:13px}
+.track-item-name{color:var(--cream)}
+.track-item-qty{color:var(--mut)}
+.track-item-price{color:var(--acc);font-family:var(--ff-d);font-size:15px}
+.track-address{background:var(--bg3);border:1px solid var(--bdr2);padding:18px 20px;margin-top:20px}
+.track-address-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.track-address-val{font-size:13px;color:var(--cream)}
+.eta-banner{background:rgba(196,133,90,.08);border:1px solid var(--bdr);padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.eta-icon{font-size:24px}
+.eta-txt{font-size:13px;color:var(--cream)}
+.eta-txt span{color:var(--acc);font-weight:500}
+.track-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.not-found{text-align:center;padding:48px;color:var(--mut);display:none}
+.not-found span{font-size:48px;display:block;margin-bottom:12px}
+@media(max-width:768px){.track-body{padding:32px 20px}.track-search{flex-direction:column}.track-header{flex-direction:column}.track-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div><div class="cur-r" id="curR"></div><div class="toast" id="toast"></div>
+<nav class="nav scrolled" id="nav">
+  <div class="logo"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div>
+  <div class="nav-links"><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="reservations.html">Reserve</a><a href="account.html">Account</a></div>
+  <div class="nav-right">
+    <button class="cart-btn" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge" id="cartBadge">0</span></button>
+    <button class="nav-cta" id="loginBtn">Sign In</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="mob-link">Home</a>
+  <a href="menu.html" class="mob-link">Menu</a>
+  <a href="reservations.html" class="mob-link">Reserve a Table</a>
+  <a href="account.html" class="mob-link">Account</a>
+</div>
+
+<div class="track-hero">
+  <div class="s-ov"><div class="s-ol"></div><span class="s-ot">Live Tracking</span></div>
+  <h1>Track your <em>order.</em></h1>
+</div>
+
+<div class="track-body">
+  <div class="track-search">
+    <input type="text" id="trackInput" placeholder="Enter your Order ID (e.g. A1B2C3D4)"/>
+    <button class="btn-acc" style="cursor:pointer" onclick="doTrack()">Track Order</button>
+  </div>
+
+  <div class="not-found" id="notFound">
+    <span>🔍</span>
+    <p>Order not found. Please check your Order ID and try again.</p>
+  </div>
+
+  <div class="track-card" id="trackCard">
+    <div class="eta-banner">
+      <div class="eta-icon">🛵</div>
+      <div class="eta-txt">Estimated arrival: <span id="etaTime">25–35 minutes</span></div>
+    </div>
+    <div class="track-header">
+      <div>
+        <div class="track-id">Order <span id="tOrderId">#A1B2C3D4</span></div>
+        <div class="track-date" id="tDate">Placed today at 7:30 PM</div>
+      </div>
+      <div style="text-align:right">
+        <div class="track-total-lbl">Order Total</div>
+        <div class="track-total-val" id="tTotal">$0.00</div>
+      </div>
+    </div>
+
+    <div class="track-steps">
+      <div class="steps-line"><div class="steps-line-fill" id="stepsFill" style="height:0%"></div></div>
+      <div class="step" id="step0">
+        <div class="step-dot">✓</div>
+        <div class="step-info"><div class="step-title">Order Confirmed</div><div class="step-desc">Your order has been received and confirmed</div><div class="step-time" id="st0"></div></div>
+      </div>
+      <div class="step" id="step1">
+        <div class="step-dot">👨‍🍳</div>
+        <div class="step-info"><div class="step-title">Preparing Your Order</div><div class="step-desc">Our chef is crafting your meal with care</div><div class="step-time" id="st1"></div></div>
+      </div>
+      <div class="step" id="step2">
+        <div class="step-dot">📦</div>
+        <div class="step-info"><div class="step-title">Ready for Pickup</div><div class="step-desc">Your order is packed and ready</div><div class="step-time" id="st2"></div></div>
+      </div>
+      <div class="step" id="step3">
+        <div class="step-dot">🛵</div>
+        <div class="step-info"><div class="step-title">Out for Delivery</div><div class="step-desc">Your rider is on the way</div><div class="step-time" id="st3"></div></div>
+      </div>
+      <div class="step" id="step4">
+        <div class="step-dot">🏠</div>
+        <div class="step-info"><div class="step-title">Delivered!</div><div class="step-desc">Enjoy your meal</div><div class="step-time" id="st4"></div></div>
+      </div>
+    </div>
+
+    <div class="track-items">
+      <h3>Your Items</h3>
+      <div id="tItems"></div>
+    </div>
+
+    <div class="track-address">
+      <div class="track-address-lbl">Delivering to</div>
+      <div class="track-address-val" id="tAddress">—</div>
+    </div>
+
+    <div class="track-actions">
+      <button class="btn-border" style="cursor:pointer" onclick="showToast('Support contacted!')">Contact Support</button>
+      <a href="menu.html"><button class="btn-acc" style="cursor:pointer">Order Again</button></a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="logo" style="font-size:20px"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div><p class="fb-txt">Fine dining, delivered with care.</p></div>
+    <div class="fc"><h5>Quick Links</h5><ul><li><a href="menu.html">Menu</a></li><li><a href="reservations.html">Reserve</a></li><li><a href="account.html">My Orders</a></li></ul></div>
+    <div class="fc"><h5>Help</h5><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    <div class="fc"><h5>Social</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </div>
+  <div class="f-bot"><span class="f-copy">© 2024 Maison Fine Dining.</span><span class="f-copy">Privacy · Terms</span></div>
+</footer>
+
+<div class="cart-ov" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><h3>Your Cart</h3><button class="modal-close" id="cartClose">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><span>🛒</span><p>Empty</p></div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div><a href="checkout.html"><button class="btn-acc" style="width:100%;cursor:pointer">Checkout</button></a></div>
+</div>
+<div class="modal-ov" id="authOverlay" style="display:none">
+  <div class="modal"><button class="modal-close" id="authClose">✕</button><h2 id="authTitle">Welcome Back</h2><p class="modal-sub" id="authSub">Sign in</p><div class="form-group" id="nameGroup" style="display:none"><label>Name</label><input type="text" id="authName"/></div><div class="form-group"><label>Email</label><input type="email" id="authEmail"/></div><div class="form-group"><label>Password</label><input type="password" id="authPass"/></div><button class="btn-acc" id="authSubmit" style="width:100%;cursor:pointer">Sign In</button><p class="modal-switch"><span id="switchText">No account? </span><a href="#" id="switchMode">Sign up</a></p><p class="form-error" id="authError"></p></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../js/images.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/main.js"></script>
+<script>
+const STATUS_STEPS = { pending:0, confirmed:1, preparing:2, out_for_delivery:3, delivered:4 };
+const ETA = { pending:'35–45 min', confirmed:'30–40 min', preparing:'20–30 min', out_for_delivery:'5–15 min', delivered:'Delivered!' };
+
+async function doTrack() {
+  const input = document.getElementById('trackInput').value.trim();
+  if (!input) { showToast('Please enter an Order ID'); return; }
+
+  // Try Supabase first
+  const { data: orders } = await window.MaisonDB?.Orders.getMyOrders() || { data: [] };
+  const order = orders?.find(o => o.id?.startsWith(input.toLowerCase()) || o.id?.toUpperCase().includes(input.toUpperCase()));
+
+  if (order) {
+    showOrder(order);
+  } else {
+    // Demo mode — show a sample order
+    showDemoOrder(input);
+  }
+}
+
+function showOrder(order) {
+  document.getElementById('notFound').style.display    = 'none';
+  document.getElementById('trackCard').classList.add('show');
+  const stepIdx = STATUS_STEPS[order.status] ?? 1;
+  document.getElementById('tOrderId').textContent = '#' + (order.id?.slice(0,8).toUpperCase() || 'DEMO');
+  document.getElementById('tDate').textContent    = new Date(order.created_at).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
+  document.getElementById('tTotal').textContent   = '$' + parseFloat(order.total).toFixed(2);
+  document.getElementById('tAddress').textContent = order.delivery_address || 'Delivery address';
+  document.getElementById('etaTime').textContent  = ETA[order.status] || '25–35 min';
+  const items = Array.isArray(order.items) ? order.items : [];
+  document.getElementById('tItems').innerHTML = items.map(i =>
+    `<div class="track-item-row"><span class="track-item-name">${i.name}</span><span class="track-item-qty">×${i.qty}</span><span class="track-item-price">$${(i.price*i.qty).toFixed(2)}</span></div>`
+  ).join('');
+  animateSteps(stepIdx);
+}
+
+function showDemoOrder(input) {
+  document.getElementById('notFound').style.display    = 'none';
+  document.getElementById('trackCard').classList.add('show');
+  document.getElementById('tOrderId').textContent = '#' + input.slice(0,8).toUpperCase();
+  document.getElementById('tDate').textContent    = 'Today at ' + new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('tTotal').textContent   = '$38.97';
+  document.getElementById('tAddress').textContent = '123 Food Street, New York';
+  document.getElementById('etaTime').textContent  = '20–30 minutes';
+  document.getElementById('tItems').innerHTML = `
+    <div class="track-item-row"><span class="track-item-name">Wagyu Smash Burger</span><span class="track-item-qty">×1</span><span class="track-item-price">$24.99</span></div>
+    <div class="track-item-row"><span class="track-item-name">Margherita Perfetta</span><span class="track-item-qty">×1</span><span class="track-item-price">$14.99</span></div>`;
+  animateSteps(2);
+}
+
+function animateSteps(activeIdx) {
+  const pct = (activeIdx / 4) * 100;
+  setTimeout(() => { document.getElementById('stepsFill').style.height = pct + '%'; }, 100);
+  for (let i = 0; i <= 4; i++) {
+    const s = document.getElementById('step' + i);
+    if (!s) continue;
+    s.classList.remove('done','active');
+    if (i < activeIdx) { s.classList.add('done'); document.getElementById('st'+i).textContent = '✓ Completed'; }
+    else if (i === activeIdx) { s.classList.add('active'); document.getElementById('st'+i).textContent = '● In progress'; }
+  }
+}
+
+// Auto-load from URL param or session
+const urlId = new URLSearchParams(location.search).get('id');
+const sessId = sessionStorage.getItem('lastOrderId');
+if (urlId || sessId) {
+  const id = urlId || sessId;
+  document.getElementById('trackInput').value = id;
+  setTimeout(() => doTrack(), 600);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations — Maison Fine Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="global-loader" id="globalLoader"><div class="gl-spinner"></div></div>
+<div class="toast" id="toast"></div>
+
+<nav class="nav scrolled" id="nav">
+  <div class="logo"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservations.html" style="color:var(--acc)">Reserve</a>
+    <a href="account.html">Account</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge" id="cartBadge">0</span></button>
+    <button class="nav-cta" id="loginBtn">Sign In</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="mob-link">Home</a>
+  <a href="menu.html" class="mob-link">Menu</a>
+  <a href="reservations.html" class="mob-link">Reserve a Table</a>
+  <a href="account.html" class="mob-link">Account</a>
+</div>
+
+<div class="page-hero" style="height:45vh; min-height:300px;">
+  <div class="s-ov"><div class="s-ol"></div><span class="s-ot">Book a Table</span></div>
+  <h1><em>Reservations</em></h1>
+</div>
+
+<div class="menu-page" style="max-width:600px; margin: 0 auto; padding: 60px 24px;">
+  <form id="resForm" onsubmit="event.preventDefault(); submitRes()">
+    <div class="form-group"><label>Full Name</label><input type="text" id="resName" required /></div>
+    <div class="form-group"><label>Email Address</label><input type="email" id="resEmail" required /></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" id="resPhone" required /></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="form-group"><label>Date</label><input type="date" id="resDate" required /></div>
+      <div class="form-group"><label>Time</label><input type="time" id="resTime" required /></div>
+    </div>
+    <div class="form-group"><label>Number of Guests</label><input type="number" id="resGuests" min="1" max="12" value="2" required /></div>
+    <div class="form-group"><label>Special Requests</label><input type="text" id="resNotes" placeholder="Anniversary, dietary restrictions..." /></div>
+    <button type="submit" class="btn-acc" style="width:100%; margin-top:20px; cursor:pointer">Confirm Reservation</button>
+  </form>
+  <div id="resSuccess" style="display:none; text-align:center; padding: 40px 0;">
+    <span style="font-size:40px; color:var(--acc);">✓</span>
+    <h3 style="font-family:var(--ff-d); font-size:32px; color:var(--cream); margin-top:16px;">Table Reserved</h3>
+    <p style="color:var(--dim); margin-top:8px;">We have received your booking and will see you soon.</p>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="logo" style="font-size:20px"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div><p class="fb-txt">Fine dining, delivered with care.</p></div>
+    <div class="fc"><h5>Menu</h5><ul><li><a href="menu.html">Full Menu</a></li><li><a href="reservations.html">Reserve Table</a></li><li><a href="account.html">My Orders</a></li></ul></div>
+    <div class="fc"><h5>Contact</h5><ul><li><a href="#">+1 555 123 4567</a></li><li><a href="#">hello@maison.com</a></li></ul></div>
+    <div class="fc"><h5>Social</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </div>
+  <div class="f-bot"><span class="f-copy">© 2024 Maison Fine Dining.</span><span class="f-copy">Privacy · Terms</span></div>
+</footer>
+
+<!-- Reusing the cart and auth modals from main page -->
+<div class="cart-ov" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><h3>Your Cart</h3><button class="modal-close" id="cartClose">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><span>🛒</span><p>Empty</p></div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+    <a href="checkout.html"><button class="btn-acc" style="width:100%;cursor:pointer">Checkout</button></a>
+  </div>
+</div>
+<div class="modal-ov" id="authOverlay" style="display:none">
+  <div class="modal">
+    <button class="modal-close" id="authClose">✕</button>
+    <h2 id="authTitle">Welcome Back</h2><p class="modal-sub" id="authSub">Sign in to your account</p>
+    <div class="form-group" id="nameGroup" style="display:none"><label>Full Name</label><input type="text" id="authName" placeholder="Your name"/></div>
+    <div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="authPass" placeholder="••••••••"/></div>
+    <button class="btn-acc" id="authSubmit" style="width:100%;cursor:pointer">Sign In</button>
+    <p class="modal-switch"><span id="switchText">Don't have an account? </span><a href="#" id="switchMode">Sign up</a></p>
+    <p class="form-error" id="authError"></p>
+  </div>
+</div>
+
+<script src="../js/images.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  async function submitRes() {
+    const data = {
+      name: document.getElementById('resName').value,
+      email: document.getElementById('resEmail').value,
+      phone: document.getElementById('resPhone').value,
+      date: document.getElementById('resDate').value,
+      time: document.getElementById('resTime').value,
+      guests: document.getElementById('resGuests').value,
+      notes: document.getElementById('resNotes').value,
+    };
+    const res = await window.MaisonDB.Reservations.book(data);
+    if(res.error) {
+      window.showToast(res.error.message);
+    } else {
+      document.getElementById('resForm').style.display = 'none';
+      document.getElementById('resSuccess').style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>

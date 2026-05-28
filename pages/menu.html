@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Full Menu — Maison Fine Dining</title>
+<meta name="description" content="Explore Maison's complete fine dining menu. From Wagyu Smash Burgers to Omakase Sushi Sets, discover a world of exquisite flavors.">
+<meta property="og:title" content="Full Menu — Maison Fine Dining">
+<meta property="og:description" content="Explore Maison's complete fine dining menu. Discover exquisite flavors.">
+<meta property="og:image" content="../assets/images/index_img_1.jpeg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+.page-hero{padding:140px 56px 56px;background:var(--bg2);border-bottom:1px solid var(--bdr2)}
+.page-hero .s-ov{margin-bottom:10px}
+.page-hero h1{font-family:var(--ff-d);font-size:clamp(36px,5vw,64px);font-weight:300;color:var(--cream);letter-spacing:-1px;line-height:1.05}
+.page-hero h1 em{font-style:italic;color:var(--acc)}
+.menu-page{padding:56px;background:var(--bg)}
+.cat-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px}
+.cf{padding:9px 22px;border:1px solid var(--bdr2);color:var(--dim);background:none;font-family:var(--ff-b);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:100px;transition:all .25s}
+.cf.on,.cf:hover{background:rgba(196,133,90,.1);border-color:var(--acc);color:var(--acc)}
+.dishes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.dish-card{background:var(--bg2);border:1px solid var(--bdr2);border-radius:2px;overflow:hidden;transition:all .3s;cursor:pointer}
+.dish-card:hover{border-color:var(--bdr);transform:translateY(-4px)}
+.dish-card-img{height:200px;position:relative;overflow:hidden}
+.dish-card-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(1.05);transition:transform .4s}
+.dish-card:hover .dish-card-img img{transform:scale(1.06)}
+.dish-card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,20,25,.7),transparent 50%)}
+.dish-badge{position:absolute;top:12px;left:12px;font-size:9px;font-weight:600;padding:3px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:.06em}
+.dish-fav{position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(12,20,25,.5);border:1px solid rgba(234,224,208,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--dim);transition:all .2s;backdrop-filter:blur(4px)}
+.dish-fav.loved,.dish-fav:hover{color:#E05060;border-color:rgba(224,80,96,.4);background:rgba(224,80,96,.15)}
+.dish-body{padding:18px 20px 20px}
+.dish-cat{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:5px}
+.dish-name{font-family:var(--ff-d);font-size:18px;font-weight:300;color:var(--cream);margin-bottom:4px}
+.dish-desc{font-size:11px;color:var(--dim);line-height:1.55;margin-bottom:14px}
+.dish-rating{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mut);margin-bottom:12px}
+.dish-star{color:var(--acc)}
+.dish-foot{display:flex;align-items:center;justify-content:space-between}
+.dish-price{font-family:var(--ff-d);font-size:20px;font-weight:600;color:var(--acc)}
+.dish-orig{font-size:11px;text-decoration:line-through;color:var(--mut);font-weight:300;margin-right:4px}
+.dish-add{width:36px;height:36px;background:var(--acc);border:none;border-radius:50%;color:var(--bg);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:500}
+.dish-add:hover{background:var(--acc2);transform:scale(1.1)}
+.dish-add.added{background:#22a050;color:#fff}
+.empty-state{grid-column:1/-1;text-align:center;padding:80px;color:var(--mut)}
+.empty-state span{font-size:48px;display:block;margin-bottom:12px}
+@media(max-width:768px){.menu-page{padding:32px 20px}.cat-filters{gap:7px}}
+</style>
+</head>
+<body>
+<div class="global-loader" id="globalLoader">
+  <div class="loader-spinner"></div>
+</div>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+<div class="toast" id="toast"></div>
+<nav class="nav scrolled" id="nav">
+  <div class="logo"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html">Home</a>
+    <a href="menu.html" style="color:var(--acc)">Menu</a>
+    <a href="reservations.html">Reserve</a>
+    <a href="account.html">Account</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge" id="cartBadge">0</span></button>
+    <button class="nav-cta" id="loginBtn">Sign In</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="mob-link">Home</a>
+  <a href="menu.html" class="mob-link">Menu</a>
+  <a href="reservations.html" class="mob-link">Reserve a Table</a>
+  <a href="account.html" class="mob-link">Account</a>
+</div>
+
+<div class="page-hero">
+  <div class="s-ov"><div class="s-ol"></div><span class="s-ot">Explore</span></div>
+  <h1>Our Full <em>Menu</em></h1>
+</div>
+
+<div class="menu-page">
+  <div class="cat-filters">
+    <button class="cf on" data-cat="all">All Dishes</button>
+    <button class="cf" data-cat="pizza">🍕 Pizza</button>
+    <button class="cf" data-cat="burger">🍔 Burgers</button>
+    <button class="cf" data-cat="pasta">🍝 Pasta</button>
+    <button class="cf" data-cat="chicken">🍗 Chicken</button>
+    <button class="cf" data-cat="sushi">🍱 Sushi</button>
+    <button class="cf" data-cat="dessert">🍰 Desserts</button>
+  </div>
+  <div class="dishes-grid" id="dishesGrid">
+    <div class="empty-state"><span>⏳</span><p>Loading menu...</p></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="logo" style="font-size:20px"><a href="../index.html" style="text-decoration:none;color:inherit">Mai<b>son</b></a></div><p class="fb-txt">Fine dining, delivered with care.</p></div>
+    <div class="fc"><h5>Menu</h5><ul><li><a href="menu.html">Full Menu</a></li><li><a href="reservations.html">Reserve Table</a></li><li><a href="account.html">My Orders</a></li></ul></div>
+    <div class="fc"><h5>Contact</h5><ul><li><a href="#">+1 555 123 4567</a></li><li><a href="#">hello@maison.com</a></li></ul></div>
+    <div class="fc"><h5>Social</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </div>
+  <div class="f-bot"><span class="f-copy">© 2024 Maison Fine Dining.</span><span class="f-copy">Privacy · Terms</span></div>
+</footer>
+
+<div class="cart-ov" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><h3>Your Cart</h3><button class="modal-close" id="cartClose">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><span>🛒</span><p>Empty</p></div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+    <a href="checkout.html"><button class="btn-acc" style="width:100%;cursor:pointer">Checkout</button></a>
+  </div>
+</div>
+<div class="modal-ov" id="authOverlay" style="display:none">
+  <div class="modal">
+    <button class="modal-close" id="authClose">✕</button>
+    <h2 id="authTitle">Welcome Back</h2><p class="modal-sub" id="authSub">Sign in to your account</p>
+    <div class="form-group" id="nameGroup" style="display:none"><label>Full Name</label><input type="text" id="authName" placeholder="Your name"/></div>
+    <div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="authPass" placeholder="••••••••"/></div>
+    <button class="btn-acc" id="authSubmit" style="width:100%;cursor:pointer">Sign In</button>
+    <p class="modal-switch"><span id="switchText">Don't have an account? </span><a href="#" id="switchMode">Sign up</a></p>
+    <p class="form-error" id="authError"></p>
+  </div>
+</div>
+
+<script src="../js/images.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+const ALL_DISHES = [
+  {id:'1',name:'Margherita Perfetta',desc:'San Marzano tomatoes · fior di latte · fresh basil · EVOO',price:14.99,orig:null,cat:'pizza',badge:'popular',rating:4.8,reviews:245,img:'PIZZA'},
+  {id:'2',name:'Pepperoni Supreme',desc:'Double pepperoni · mozzarella · oregano · tomato base',price:16.99,orig:null,cat:'pizza',badge:null,rating:4.6,reviews:198,img:'PIZZA'},
+  {id:'3',name:'Wagyu Smash Burger',desc:'A5 Wagyu beef · truffle aioli · aged cheddar · micro arugula · brioche',price:24.99,orig:null,cat:'burger',badge:'new',rating:5.0,reviews:89,img:'BURGER'},
+  {id:'4',name:'BBQ Chicken Burger',desc:'Grilled chicken · house BBQ sauce · caramelized onion',price:12.99,orig:15.99,cat:'burger',badge:'sale',rating:4.7,reviews:180,img:'BURGER'},
+  {id:'5',name:'Penne Arrabbiata',desc:'San Marzano · handmade penne · basil · aged parmesan · chilli oil',price:18.99,orig:null,cat:'pasta',badge:null,rating:4.8,reviews:156,img:'PASTA'},
+  {id:'6',name:'Black Truffle Fettuccine',desc:'Handmade fettuccine · Périgord truffle cream · parmesan',price:22.99,orig:null,cat:'pasta',badge:'popular',rating:4.9,reviews:92,img:'PASTA'},
+  {id:'7',name:'Crispy Fried Chicken',desc:'Buttermilk brine · secret spice blend · house dipping sauce',price:16.99,orig:null,cat:'chicken',badge:'popular',rating:4.7,reviews:310,img:'CHICKEN'},
+  {id:'8',name:'Omakase Sushi Set',desc:'Wild salmon · tuna nigiri · avocado rolls · wasabi · soy',price:38.99,orig:null,cat:'sushi',badge:'new',rating:4.9,reviews:134,img:'SUSHI'},
+  {id:'9',name:'Dragon Roll',desc:'Shrimp tempura · avocado · eel sauce · tobiko',price:24.99,orig:null,cat:'sushi',badge:null,rating:4.8,reviews:88,img:'SUSHI'},
+  {id:'10',name:'Chocolate Layer Cake',desc:'72% Valrhona · vanilla bean gelato · edible gold · berry coulis',price:9.99,orig:null,cat:'dessert',badge:'popular',rating:4.9,reviews:421,img:'CAKE'},
+  {id:'11',name:'Crème Brûlée',desc:'Madagascan vanilla · caramelised sugar crust · fresh berries',price:8.99,orig:null,cat:'dessert',badge:null,rating:4.7,reviews:203,img:'CAKE'},
+];
+
+let cur = 'all';
+let renderedList = [];
+
+function renderDishes(cat) {
+  const grid = document.getElementById('dishesGrid');
+  grid.style.opacity = '0';
+  grid.style.transform = 'translateY(15px)';
+  grid.style.transition = 'all 0.3s ease';
+
+  setTimeout(() => {
+    const list = cat === 'all' ? ALL_DISHES : ALL_DISHES.filter(d => d.cat === cat);
+    renderedList = list;
+    if (!list.length) {
+      grid.innerHTML='<div class="empty-state"><span>🍽</span><p>No dishes in this category yet</p></div>';
+    } else {
+      grid.innerHTML = list.map((d, i) => {
+        const img = window['IMG_' + d.img] || '';
+        const badgeHtml = d.badge ? `<div class="dish-badge badge-${d.badge}">${d.badge}</div>` : '';
+        const priceHtml = d.orig ? `<span class="dish-orig">$${d.orig.toFixed(2)}</span>$${d.price.toFixed(2)}` : `$${d.price.toFixed(2)}`;
+        return `<div class="dish-card">
+          <div class="dish-card-img">
+            <img src="${img}" alt="${d.name}" loading="lazy"/>
+            <div class="dish-card-ov"></div>
+            ${badgeHtml}
+            <div class="dish-fav" data-id="${d.id}">♡</div>
+          </div>
+          <div class="dish-body">
+            <div class="dish-cat">${d.cat}</div>
+            <div class="dish-name">${d.name}</div>
+            <div class="dish-desc">${d.desc}</div>
+            <div class="dish-rating"><span class="dish-star">★</span>${d.rating} <span style="margin-left:3px">(${d.reviews})</span></div>
+            <div class="dish-foot">
+              <div class="dish-price">${priceHtml}</div>
+              <button class="dish-add" data-idx="${i}">+</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    requestAnimationFrame(() => {
+      grid.style.opacity = '1';
+      grid.style.transform = 'translateY(0)';
+    });
+  }, 300);
+}
+
+// Event delegation on grid — handles Add to Cart and Favorites
+document.getElementById('dishesGrid').addEventListener('click', async e => {
+  const addBtn = e.target.closest('.dish-add');
+  if (addBtn) {
+    e.stopPropagation();
+    const idx = parseInt(addBtn.dataset.idx);
+    const dish = renderedList[idx];
+    if (!dish) return;
+    window.MaisonDB.Cart.add(dish);
+    window.showToast('\ud83d\uded2 ' + dish.name + ' added to cart!');
+    addBtn.textContent = '\u2713';
+    addBtn.classList.add('added');
+    setTimeout(() => { addBtn.textContent = '+'; addBtn.classList.remove('added'); }, 900);
+    return;
+  }
+  const favBtn = e.target.closest('.dish-fav');
+  if (favBtn) {
+    const user = await window.MaisonDB?.Auth.getUser();
+    if (!user) { window.showToast('Sign in to save favorites'); return; }
+    const id = favBtn.dataset.id;
+    const { data } = await window.MaisonDB.Favorites.toggle(id);
+    favBtn.textContent = data?.favorited ? '\u2665' : '\u2661';
+    favBtn.classList.toggle('loved', data?.favorited);
+  }
+});
+
+document.querySelector('.cat-filters').addEventListener('click', e => {
+  const btn = e.target.closest('.cf');
+  if (!btn) return;
+  document.querySelectorAll('.cf').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  cur = btn.dataset.cat;
+  renderDishes(cur);
+});
+
+const urlCat = new URLSearchParams(location.search).get('cat');
+if (urlCat) {
+  cur = urlCat;
+  document.querySelectorAll('.cf').forEach(b => b.classList.remove('on'));
+  document.querySelector(`[data-cat="${urlCat}"]`)?.classList.add('on');
+}
+
+renderDishes(cur);
+</script>
+</body>
+</html>
+  {id:'1',name:'Margherita Perfetta',desc:'San Marzano tomatoes · fior di latte · fresh basil · EVOO',price:14.99,orig:null,cat:'pizza',badge:'popular',rating:4.8,reviews:245,img:'PIZZA'},
+  {id:'2',name:'Pepperoni Supreme',desc:'Double pepperoni · mozzarella · oregano · tomato base',price:16.99,orig:null,cat:'pizza',badge:null,rating:4.6,reviews:198,img:'PIZZA'},
+  {id:'3',name:'Wagyu Smash Burger',desc:'A5 Wagyu beef · truffle aioli · aged cheddar · micro arugula · brioche',price:24.99,orig:null,cat:'burger',badge:'new',rating:5.0,reviews:89,img:'BURGER'},
+  {id:'4',name:'BBQ Chicken Burger',desc:'Grilled chicken · house BBQ sauce · caramelized onion',price:12.99,orig:15.99,cat:'burger',badge:'sale',rating:4.7,reviews:180,img:'BURGER'},
+  {id:'5',name:'Penne Arrabbiata',desc:'San Marzano · handmade penne · basil · aged parmesan · chilli oil',price:18.99,orig:null,cat:'pasta',badge:null,rating:4.8,reviews:156,img:'PASTA'},
+  {id:'6',name:'Black Truffle Fettuccine',desc:'Handmade fettuccine · Périgord truffle cream · parmesan',price:22.99,orig:null,cat:'pasta',badge:'popular',rating:4.9,reviews:92,img:'PASTA'},
+  {id:'7',name:'Crispy Fried Chicken',desc:'Buttermilk brine · secret spice blend · house dipping sauce',price:16.99,orig:null,cat:'chicken',badge:'popular',rating:4.7,reviews:310,img:'CHICKEN'},
+  {id:'8',name:'Omakase Sushi Set',desc:'Wild salmon · tuna nigiri · avocado rolls · wasabi · soy',price:38.99,orig:null,cat:'sushi',badge:'new',rating:4.9,reviews:134,img:'SUSHI'},
+  {id:'9',name:'Dragon Roll',desc:'Shrimp tempura · avocado · eel sauce · tobiko',price:24.99,orig:null,cat:'sushi',badge:null,rating:4.8,reviews:88,img:'SUSHI'},
+  {id:'10',name:'Chocolate Layer Cake',desc:'72% Valrhona · vanilla bean gelato · edible gold · berry coulis',price:9.99,orig:null,cat:'dessert',badge:'popular',rating:4.9,reviews:421,img:'CAKE'},
+  {id:'11',name:'Crème Brûlée',desc:'Madagascan vanilla · caramelised sugar crust · fresh berries',price:8.99,orig:null,cat:'dessert',badge:null,rating:4.7,reviews:203,img:'CAKE'},
+];
+
+let cur = 'all';
+let renderedList = [];
+
+function renderDishes(cat) {
+  const grid = document.getElementById('dishesGrid');
+  grid.style.opacity = '0';
+  grid.style.transform = 'translateY(15px)';
+  grid.style.transition = 'all 0.3s ease';
+
+  setTimeout(() => {
+    const list = cat === 'all' ? ALL_DISHES : ALL_DISHES.filter(d => d.cat === cat);
+    renderedList = list;
+    if (!list.length) {
+      grid.innerHTML='<div class="empty-state"><span>🍽</span><p>No dishes in this category yet</p></div>';
+    } else {
+      grid.innerHTML = list.map((d, i) => {
+        const img = window['IMG_' + d.img] || '';
+        const badgeHtml = d.badge ? `<div class="dish-badge badge-${d.badge}">${d.badge}</div>` : '';
+        const priceHtml = d.orig ? `<span class="dish-orig">$${d.orig.toFixed(2)}</span>$${d.price.toFixed(2)}` : `$${d.price.toFixed(2)}`;
+        return `<div class="dish-card">
+          <div class="dish-card-img">
+            <img src="${img}" alt="${d.name}" loading="lazy"/>
+            <div class="dish-card-ov"></div>
+            ${badgeHtml}
+            <div class="dish-fav" data-id="${d.id}">♡</div>
+          </div>
+          <div class="dish-body">
+            <div class="dish-cat">${d.cat}</div>
+            <div class="dish-name">${d.name}</div>
+            <div class="dish-desc">${d.desc}</div>
+            <div class="dish-rating"><span class="dish-star">★</span>${d.rating} <span style="margin-left:3px">(${d.reviews})</span></div>
+            <div class="dish-foot">
+              <div class="dish-price">${priceHtml}</div>
+              <button class="dish-add" data-idx="${i}">+</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    requestAnimationFrame(() => {
+      grid.style.opacity = '1';
+      grid.style.transform = 'translateY(0)';
+    });
+  }, 300);
+}
+
+// Event delegation on grid — handles Add to Cart and Favorites
+document.getElementById('dishesGrid').addEventListener('click', async e => {
+  // Add to Cart
+  const addBtn = e.target.closest('.dish-add');
+  if (addBtn) {
+    e.stopPropagation();
+    const idx = parseInt(addBtn.dataset.idx);
+    const dish = renderedList[idx];
+    if (!dish) return;
+    window.MaisonDB.Cart.add(dish);
+    window.showToast('\ud83d\uded2 ' + dish.name + ' added to cart!');
+    addBtn.textContent = '\u2713';
+    addBtn.classList.add('added');
+    setTimeout(() => { addBtn.textContent = '+'; addBtn.classList.remove('added'); }, 900);
+    return;
+  }
+
+  // Favorites
+  const favBtn = e.target.closest('.dish-fav');
+  if (favBtn) {
+    const user = await window.MaisonDB?.Auth.getUser();
+    if (!user) { window.showToast('Sign in to save favorites'); return; }
+    const id = favBtn.dataset.id;
+    const { data } = await window.MaisonDB.Favorites.toggle(id);
+    favBtn.textContent = data?.favorited ? '\u2665' : '\u2661';
+    favBtn.classList.toggle('loved', data?.favorited);
+  }
+});
+
+document.querySelector('.cat-filters').addEventListener('click', e => {
+  const btn = e.target.closest('.cf');
+  if (!btn) return;
+  document.querySelectorAll('.cf').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  cur = btn.dataset.cat;
+  renderDishes(cur);
+});
+
+// Check URL params for category
+const urlCat = new URLSearchParams(location.search).get('cat');
+if (urlCat) {
+  cur = urlCat;
+  document.querySelectorAll('.cf').forEach(b => b.classList.remove('on'));
+  document.querySelector(`[data-cat="${urlCat}"]`)?.classList.add('on');
+}
+
+renderDishes(cur);
+</script>
+</body>
+</html>
