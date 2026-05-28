@@ -1,117 +1,181 @@
-# 🍽️ Maison — Fine Dining & E-Commerce Platform
+# 🍽️ Maison — Ultra-Premium Fine Dining & E-Commerce Platform
 
-Welcome to **Maison**, an ultra-premium, interactive fine dining and e-commerce web platform. Designed with sleek aesthetics, stunning golden accents, smooth animations, and a responsive structure, Maison delivers an immersive digital luxury experience.
+<div align="center">
 
-This project is built using a **decoupled architecture**:
-*   **Frontend:** Pure HTML5, CSS3, and Vanilla JavaScript with rich animations (perfectly optimized for hosting on **Netlify**).
-*   **Backend:** A lightweight, self-contained **Express.js** API server using an **SQLite** database (configured for deployment on **Hugging Face Spaces** using Docker).
+![Maison Banner](https://img.shields.io/badge/Maison-Fine%20Dining%20Platform-c9a84c?style=for-the-badge&labelColor=1a1a1a)
 
----
+**A cinematic, luxury fine dining and e-commerce web experience — crafted with elegance.**
 
-## ✨ Features
+[![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-e-commerce--project88.netlify.app-c9a84c?style=for-the-badge&labelColor=1a1a1a)](https://e-commerce-project88.netlify.app/)
+[![Backend API](https://img.shields.io/badge/⚙️%20Backend%20API-ujjee--e--commerce.hf.space-4a90d9?style=for-the-badge&labelColor=1a1a1a)](https://ujjee-e-commerce.hf.space)
+[![GitHub](https://img.shields.io/badge/GitHub-urooj704%2FE--commerce-white?style=for-the-badge&logo=github&labelColor=1a1a1a)](https://github.com/urooj704/E-commerce)
 
-### 🎨 Visual & Interaction Design (Wow-Factor)
-*   **Cinematic Hero Section:** Gorgeous full-screen video background showcasing culinary craftsmanship.
-*   **Premium Gold Theme:** Harmonious HSL colors, gold gradients, glassmorphism, and dark-mode premium feel.
-*   **Interactive 3D Elements:** 3D dish orbit rotation and fluid floating gold particles.
-*   **Responsive Layout:** Tailored perfectly for desktops, tablets, and smartphones.
-*   **Micro-animations:** Custom liquid gold cursor, smooth scroll transitions, and page reveal animations.
-
-### 🛒 E-Commerce & Management System
-*   **User Authentication:** Out-of-the-box user registration (Sign-up/Sign-in) using JWT tokens.
-*   **Interactive Cart Drawer:** LocalStorage-persisted cart matching the menu system.
-*   **Table Reservations:** Full table-booking request system.
-*   **Order Checkout & Tracking:** Complete pipeline to place orders and track their status.
-*   **Favorites System:** Heart any item to save it instantly in your user account.
+</div>
 
 ---
 
-## 🏗️ Project Architecture
+## ✨ Overview
 
-```text
+**Maison** is an ultra-premium fine dining and e-commerce web platform that delivers a fully immersive digital luxury experience. With cinematic visuals, gold-accented design, smooth micro-animations, and a complete order management system, Maison sets a new standard for restaurant web experiences.
+
+> Built with a **decoupled architecture** — a static frontend hosted on Netlify, powered by a Dockerized Express.js + SQLite backend on Hugging Face Spaces.
+
+---
+
+## 🚀 Live Links
+
+| Service | URL |
+|--------|-----|
+| 🌐 **Frontend (Netlify)** | [e-commerce-project88.netlify.app](https://e-commerce-project88.netlify.app/) |
+| ⚙️ **Backend API (Hugging Face)** | [ujjee-e-commerce.hf.space](https://ujjee-e-commerce.hf.space) |
+
+---
+
+## 🎨 Features
+
+### Visual & Interaction Design
+- **Cinematic Hero Section** — Full-screen video background showcasing culinary craftsmanship
+- **Premium Gold Theme** — HSL-based gold gradients, glassmorphism, and deep dark-mode aesthetics
+- **Interactive 3D Elements** — 3D dish orbit rotation and floating gold particle effects
+- **Liquid Gold Cursor** — Custom animated cursor for an elevated feel
+- **Micro-animations** — Smooth scroll transitions and page reveal animations
+- **Fully Responsive** — Perfectly optimized for desktop, tablet, and mobile
+
+### E-Commerce & User System
+- 🔐 **User Authentication** — Registration & login with JWT token security
+- 🛒 **Cart Drawer** — Interactive cart with localStorage persistence
+- 📋 **Table Reservations** — Full table-booking request system
+- 📦 **Order Checkout & Tracking** — End-to-end order pipeline with real-time tracking
+- ❤️ **Favorites System** — Save menu items directly to your account
+
+---
+
+## 🗂️ Project Structure
+
+```
 maison/
-├── assets/             ← Images, photos, and video assets
-│   ├── images/
-│   └── hero-video.mp4
+├── assets/
+│   ├── images/             ← Food and restaurant visuals
+│   └── hero-video.mp4      ← Cinematic background video
+│
 ├── css/
-│   └── style.css       ← Premium stylesheets (glassmorphism & responsive layouts)
+│   └── style.css           ← Premium stylesheets (glassmorphism & responsive)
+│
 ├── js/
-│   ├── api.js          ← Unified local/production API client
-│   ├── main.js         ← Application core logic
-│   ├── data.js         ← Food menu information
-│   ├── images.js       ← Optimized base64 image data
-│   └── animations.js   ← Scroll animations & floating particles
+│   ├── api.js              ← Unified local/production API client
+│   ├── main.js             ← Application core logic
+│   ├── data.js             ← Food menu data
+│   ├── images.js           ← Optimized base64 image assets
+│   └── animations.js       ← Scroll animations & floating particles
+│
 ├── pages/
-│   ├── account.html    ← User profile, orders, and favorites
-│   ├── checkout.html   ← Secure order checkout
-│   ├── menu.html       ← Complete digital food menu
-│   ├── reservations.html ← Dynamic table booking form
-│   └── tracking.html   ← Real-time order tracking
-├── Dockerfile          ← Docker configuration for Hugging Face Spaces
-├── server.js           ← Express API server & SQLite database model
-├── package.json        ← Backend and dev dependencies
-├── index.html          ← Platform entry page (Home)
-└── README.md           ← Project documentation (You are here!)
+│   ├── account.html        ← User profile, orders & favorites
+│   ├── checkout.html       ← Secure order checkout
+│   ├── menu.html           ← Full interactive digital menu
+│   ├── reservations.html   ← Dynamic table booking form
+│   └── tracking.html       ← Real-time order tracking
+│
+├── index.html              ← Platform entry page (Home)
+├── server.js               ← Express API server & SQLite database
+├── package.json            ← Project dependencies
+├── Dockerfile              ← Docker config for Hugging Face Spaces
+└── README.md
 ```
 
 ---
 
-## 💻 Local Development Setup
+## 💻 Local Development
 
-Follow these simple steps to run both the frontend and backend locally on your computer:
+### Prerequisites
+- [Node.js](https://nodejs.org/) v16 or higher
+- npm
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/urooj704/E-commerce.git
-    cd E-commerce
-    ```
+### Steps
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
+```bash
+# 1. Clone the repository
+git clone https://github.com/urooj704/E-commerce.git
+cd E-commerce
 
-3.  **Start the local backend server:**
-    ```bash
-    node server.js
-    ```
-    *The backend server will spin up on [http://localhost:3000](http://localhost:3000).*
+# 2. Install dependencies
+npm install
 
-4.  **Open the website:**
-    Simply open the root `index.html` file using **Live Server** in VS Code, or host it locally. The application will dynamically talk to `http://localhost:3000/api` for authentication, orders, reservations, and favorites!
+# 3. Start the backend server
+node server.js
+# Server runs at http://localhost:3000
+```
+
+4. Open `index.html` using **Live Server** in VS Code (or any local static server).
+
+> The frontend will automatically connect to `http://localhost:3000/api` in development mode.
 
 ---
 
 ## 🚀 Production Deployment
 
-### 1. 🧠 Backend API (Hugging Face Spaces)
-The backend is completely dockerized and ready for **Hugging Face Spaces**. It uses a persistent SQLite database, requiring **no cloud database subscriptions or external API keys**.
+### ⚙️ Backend — Hugging Face Spaces (Docker)
 
-*   **Setup on Hugging Face:**
-    1. Create a new **Space** on Hugging Face.
-    2. Select **Docker** as the SDK.
-    3. Choose the **Blank** template.
-    4. Clone the space locally and add the backend files (`server.js`, `package.json`, `Dockerfile`, `.dockerignore`) or push directly.
-    5. Your backend will compile native dependencies (SQLite, Bcrypt) securely inside the container and host the API at `https://ujjee-e-commerce.hf.space`.
+The backend is fully Dockerized and requires **zero external database** subscriptions.
 
-### 🌐 Live Backend Endpoint:
-`https://ujjee-e-commerce.hf.space/`
+1. Create a new Space on [Hugging Face](https://huggingface.co/spaces)
+2. Select **Docker** as the SDK and choose the **Blank** template
+3. Push the backend files (`server.js`, `package.json`, `Dockerfile`) to the Space
+4. Hugging Face will build and host the API automatically
+
+**Live API Endpoint:** `https://ujjee-e-commerce.hf.space`
 
 ---
 
-### 2. 💻 Frontend Web App (Netlify)
-The frontend is hosted independently and talks to the Hugging Face API dynamically in production.
+### 🌐 Frontend — Netlify
 
-*   **Setup on Netlify:**
-    1. Connect your GitHub repository (`urooj704/E-commerce`) to Netlify.
-    2. Configure the deployment settings:
-        *   **Build command:** *(Leave completely blank)*
-        *   **Publish directory:** `./` (or the root folder containing `index.html`)
-    3. Deploy! Netlify will host the frontend statically and communicate perfectly with the Hugging Face API without CORS blocks.
+1. Connect your GitHub repo (`urooj704/E-commerce`) to [Netlify](https://netlify.com)
+2. Configure deployment settings:
+   - **Build command:** *(leave blank)*
+   - **Publish directory:** `./`
+3. Deploy — Netlify handles everything statically with zero configuration
+
+**Live Frontend:** `https://e-commerce-project88.netlify.app/`
 
 ---
 
-## 🔒 Security & Optimization Notes
-*   **Database Persistence:** In production, SQLite data is stored in the `/data` directory in the container for full persistence between container builds.
-*   **Dynamic API Switching:** The `js/api.js` client switches automatically between `localhost:3000` during local development, and the live Hugging Face Space endpoint in production.
-*   **Secret Key Configuration:** For production-grade security, you can set the `JWT_SECRET` environment variable in your Hugging Face Space settings.
+## 🔒 Security & Architecture Notes
+
+| Topic | Details |
+|-------|---------|
+| **JWT Auth** | Tokens issued on login, verified on protected API routes |
+| **Database** | SQLite stored in `/data` inside the Docker container for persistence |
+| **API Switching** | `api.js` auto-detects environment and switches between `localhost:3000` and the HF Space URL |
+| **CORS** | Backend configured to allow requests from the Netlify frontend domain |
+| **Secret Key** | Set `JWT_SECRET` as an environment variable in your Hugging Face Space settings for production security |
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- HTML5, CSS3, Vanilla JavaScript
+- Glassmorphism UI, CSS animations
+- LocalStorage for cart persistence
+
+**Backend**
+- Node.js + Express.js
+- SQLite (via `better-sqlite3`)
+- JWT for authentication
+- bcrypt for password hashing
+- Docker for containerized deployment
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+Made with ❤️ and a passion for luxury digital experiences.
+
+**[🌐 Visit Maison](https://e-commerce-project88.netlify.app/)**
+
+</div>
